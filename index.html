@@ -1,0 +1,3819 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Atelier de Ideas</title>
+
+<style>
+
+/* =========================================================
+   FUENTES Y COLORES
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Poppins:wght@400;500;600;700&display=swap');
+
+
+:root{
+
+    --cream:#fff7e9;
+
+    --pink:#f38bb6;
+    --lightpink:#f7d4e1;
+
+    --hot:#dc4d91;
+
+    --berry:#711d43;
+
+    --dark:#24131b;
+
+    --white:#fffdf8;
+
+    --gold:#e9bd70;
+
+    /* NUEVOS CELESTES */
+
+    --sky:#8ed8e8;
+    --lightblue:#d9f4f7;
+    --blue:#55bccc;
+    --deepblue:#277f91;
+
+}
+
+
+/* =========================================================
+   GENERAL
+========================================================= */
+
+*{
+    box-sizing:border-box;
+}
+
+
+html{
+    scroll-behavior:smooth;
+}
+
+
+body{
+
+    margin:0;
+
+    color:var(--dark);
+
+    font-family:Poppins,sans-serif;
+
+    background:
+
+        radial-gradient(
+            circle,
+            #711d43 0 3px,
+            transparent 4px
+        ),
+
+        var(--cream);
+
+    background-size:42px 42px;
+
+}
+
+
+button,
+input,
+textarea{
+    font-family:inherit;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+header{
+
+    height:82px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 6%;
+
+    border-bottom:2px solid var(--berry);
+
+    background:rgba(255,247,233,.97);
+
+    position:sticky;
+
+    top:0;
+
+    z-index:100;
+
+}
+
+
+.logo{
+
+    text-decoration:none;
+
+    color:var(--dark);
+
+    line-height:.8;
+
+}
+
+
+.logo b{
+
+    font:500 20px "DM Mono";
+
+    letter-spacing:.12em;
+
+}
+
+
+.logo i{
+
+    font:18px "Playfair Display";
+
+    color:var(--hot);
+
+    margin-left:25px;
+
+}
+
+
+nav{
+
+    display:flex;
+
+    gap:5px;
+
+    flex-wrap:wrap;
+
+    justify-content:flex-end;
+
+}
+
+
+nav button{
+
+    background:none;
+
+    border:0;
+
+    color:var(--dark);
+
+    font:500 10px "DM Mono";
+
+    letter-spacing:.08em;
+
+    text-transform:uppercase;
+
+    cursor:pointer;
+
+    padding:9px 11px;
+
+    transition:.2s;
+
+}
+
+
+nav button:hover{
+
+    color:var(--deepblue);
+
+    background:var(--lightblue);
+
+}
+
+
+/* =========================================================
+   PAGINAS
+========================================================= */
+
+.page{
+    display:none;
+}
+
+
+.page.active{
+    display:block;
+}
+
+
+main{
+
+    max-width:1200px;
+
+    margin:auto;
+
+    padding:45px 6% 80px;
+
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+
+    display:grid;
+
+    grid-template-columns:1.1fr .9fr;
+
+    border:2px solid var(--berry);
+
+    min-height:480px;
+
+    overflow:hidden;
+
+    background:var(--pink);
+
+}
+
+
+.copy{
+
+    padding:65px 8%;
+
+    background:rgba(255,247,233,.9);
+
+    z-index:1;
+
+}
+
+
+.eyebrow{
+
+    font:500 11px "DM Mono";
+
+    letter-spacing:.17em;
+
+    color:var(--berry);
+
+}
+
+
+h1{
+
+    font:700 clamp(48px,7vw,82px)/.95 "Playfair Display";
+
+    margin:12px 0 25px;
+
+    letter-spacing:-.04em;
+
+}
+
+
+h1 i,
+h2 i{
+
+    color:var(--hot);
+
+}
+
+
+.intro{
+
+    line-height:1.8;
+
+    max-width:560px;
+
+    color:#634955;
+
+}
+
+
+/* =========================================================
+   DECORACION DEL HERO
+========================================================= */
+
+.art{
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--sky),
+            var(--pink)
+        );
+
+}
+
+
+.art:before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-20%;
+
+    background:
+
+        repeating-conic-gradient(
+
+            var(--gold) 0 7deg,
+
+            #fff0d9 7deg 14deg
+
+        );
+
+    transform:rotate(12deg);
+
+    opacity:.8;
+
+}
+
+
+.spiral{
+
+    position:absolute;
+
+    width:300px;
+
+    height:300px;
+
+    border:24px solid var(--pink);
+
+    border-radius:50%;
+
+    left:50%;
+
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    box-shadow:
+
+        0 0 0 18px var(--berry),
+
+        0 0 0 42px var(--sky),
+
+        0 0 0 63px var(--berry),
+
+        0 0 0 86px var(--lightblue);
+
+}
+
+
+.star{
+
+    position:absolute;
+
+    color:#fff5a8;
+
+    text-shadow:2px 2px var(--berry);
+
+    font-size:48px;
+
+}
+
+
+.one{
+
+    top:10%;
+
+    left:15%;
+
+}
+
+
+.two{
+
+    bottom:12%;
+
+    right:12%;
+
+    font-size:65px;
+
+}
+
+
+/* =========================================================
+   BOTONES
+========================================================= */
+
+.buttons{
+
+    display:flex;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+
+}
+
+
+.btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:13px 21px;
+
+    border:2px solid var(--berry);
+
+    text-decoration:none;
+
+    font:600 11px "DM Mono";
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+
+.btn:hover{
+
+    transform:translateY(-3px);
+
+}
+
+
+.dark{
+
+    background:var(--berry);
+
+    color:white;
+
+}
+
+
+.outline{
+
+    color:var(--dark);
+
+    background:transparent;
+
+}
+
+
+.pink{
+
+    background:var(--hot);
+
+    border-color:var(--hot);
+
+    color:white;
+
+}
+
+
+/* NUEVO BOTON CELESTE */
+
+.blue{
+
+    background:var(--sky);
+
+    border-color:var(--deepblue);
+
+    color:var(--dark);
+
+}
+
+
+.gold{
+
+    background:var(--gold);
+
+    border-color:#b98232;
+
+    color:var(--dark);
+
+}
+
+
+/* =========================================================
+   TITULOS
+========================================================= */
+
+.heading{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:end;
+
+    margin:65px 0 25px;
+
+}
+
+
+.heading h2{
+
+    font:700 46px "Playfair Display";
+
+    margin:0;
+
+}
+
+
+.count{
+
+    font:500 10px "DM Mono";
+
+    border:1px solid var(--berry);
+
+    padding:9px;
+
+    background:var(--lightblue);
+
+}
+
+
+/* =========================================================
+   TARJETAS
+========================================================= */
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:22px;
+
+}
+
+
+.card{
+
+    background:var(--white);
+
+    border:2px solid var(--berry);
+
+    box-shadow:7px 7px var(--lightpink);
+
+    overflow:hidden;
+
+    transition:.2s;
+
+}
+
+
+.card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+        7px 7px var(--sky);
+
+}
+
+
+.image{
+
+    height:225px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--lightpink),
+            var(--lightblue)
+        );
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    overflow:hidden;
+
+}
+
+
+.image img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+}
+
+
+.placeholder{
+
+    font:italic 34px "Playfair Display";
+
+    color:var(--berry);
+
+}
+
+
+.body{
+
+    padding:20px;
+
+}
+
+
+.tag{
+
+    font:500 10px "DM Mono";
+
+    color:var(--deepblue);
+
+    letter-spacing:.14em;
+
+}
+
+
+.body h3{
+
+    font:700 27px "Playfair Display";
+
+    margin:6px 0;
+
+}
+
+
+.body p{
+
+    font-size:13px;
+
+    line-height:1.7;
+
+    color:#634955;
+
+}
+
+
+.thumbs{
+
+    display:flex;
+
+    gap:5px;
+
+    margin-top:10px;
+
+}
+
+
+.thumbs img{
+
+    width:45px;
+
+    height:45px;
+
+    object-fit:cover;
+
+}
+
+
+/* =========================================================
+   ESTADO VACIO
+========================================================= */
+
+.empty{
+
+    text-align:center;
+
+    border:2px dashed var(--deepblue);
+
+    padding:55px 20px;
+
+    margin-top:25px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #fff9f1,
+            var(--lightblue)
+        );
+
+}
+
+
+.empty h3{
+
+    font:700 30px "Playfair Display";
+
+    margin:8px;
+
+}
+
+
+.empty p{
+
+    color:#634955;
+
+}
+
+
+/* =========================================================
+   FORMULARIOS
+========================================================= */
+
+.form-page{
+
+    max-width:900px;
+
+}
+
+
+.back{
+
+    background:none;
+
+    border:0;
+
+    color:var(--deepblue);
+
+    font:500 11px "DM Mono";
+
+    cursor:pointer;
+
+    margin-bottom:50px;
+
+}
+
+
+.form-card{
+
+    border:2px solid var(--berry);
+
+    background:rgba(255,253,248,.94);
+
+    padding:35px;
+
+    margin-top:35px;
+
+    box-shadow:8px 8px var(--lightblue);
+
+}
+
+
+.field{
+
+    margin-bottom:28px;
+
+}
+
+
+.field label{
+
+    display:block;
+
+    font:500 11px "DM Mono";
+
+    text-transform:uppercase;
+
+    letter-spacing:.1em;
+
+    color:var(--berry);
+
+    margin-bottom:9px;
+
+}
+
+
+input,
+textarea{
+
+    width:100%;
+
+    padding:15px;
+
+    border:1px solid #b87a94;
+
+    background:#fffaf2;
+
+    font:14px Poppins;
+
+    color:var(--dark);
+
+    outline:none;
+
+}
+
+
+input:focus,
+textarea:focus{
+
+    border:2px solid var(--blue);
+
+    background:var(--lightblue);
+
+}
+
+
+textarea{
+
+    resize:vertical;
+
+}
+
+
+.labelrow{
+
+    display:flex;
+
+    justify-content:space-between;
+
+}
+
+
+.labelrow span{
+
+    font:10px "DM Mono";
+
+    color:var(--deepblue);
+
+}
+
+
+.preview{
+
+    min-height:165px;
+
+    border:2px dashed var(--blue);
+
+    background:var(--lightblue);
+
+    display:flex;
+
+    gap:10px;
+
+    flex-wrap:wrap;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:12px;
+
+    margin-bottom:12px;
+
+}
+
+
+.preview img{
+
+    width:140px;
+
+    height:140px;
+
+    object-fit:cover;
+
+}
+
+
+.upload{
+
+    display:inline-block;
+
+    background:var(--blue);
+
+    color:var(--dark);
+
+    padding:12px 17px;
+
+    border:2px solid var(--deepblue);
+
+    font:600 11px "DM Mono";
+
+    cursor:pointer;
+
+}
+
+
+.upload:hover{
+
+    background:var(--sky);
+
+}
+
+
+.hint{
+
+    font-size:11px;
+
+    color:#8b6674;
+
+}
+
+
+.actions{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    gap:12px;
+
+    margin-top:22px;
+
+}
+
+
+/* =========================================================
+   TELAS
+========================================================= */
+
+.fabric-card .image{
+
+    height:260px;
+
+}
+
+
+.fabric-info{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-top:12px;
+
+    padding-top:10px;
+
+    border-top:1px dashed var(--blue);
+
+}
+
+
+.fabric-info small{
+
+    font:10px "DM Mono";
+
+    color:var(--deepblue);
+
+}
+
+
+/* =========================================================
+   MOODBOARDS
+========================================================= */
+
+.moodboard-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:25px;
+
+}
+
+
+.moodboard-card{
+
+    border:2px solid var(--berry);
+
+    background:var(--white);
+
+    box-shadow:7px 7px var(--sky);
+
+    padding:12px;
+
+    transition:.2s;
+
+}
+
+
+.moodboard-card:hover{
+
+    transform:translateY(-5px);
+
+}
+
+
+.moodboard-card img{
+
+    width:100%;
+
+    height:330px;
+
+    object-fit:cover;
+
+    display:block;
+
+}
+
+
+.moodboard-card h3{
+
+    font:700 28px "Playfair Display";
+
+    margin:15px 5px 5px;
+
+}
+
+
+.moodboard-card p{
+
+    margin:5px;
+
+    font-size:13px;
+
+    color:#634955;
+
+}
+
+
+/* =========================================================
+   DETALLES DECORATIVOS CELESTES
+========================================================= */
+
+.blue-line{
+
+    height:8px;
+
+    width:100%;
+
+    background:var(--sky);
+
+    margin:30px 0;
+
+}
+
+
+.sky-box{
+
+    padding:20px;
+
+    background:var(--lightblue);
+
+    border:2px solid var(--deepblue);
+
+    margin:25px 0;
+
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer{
+
+    border-top:2px solid var(--berry);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    padding:23px 7%;
+
+    font:500 10px "DM Mono";
+
+    letter-spacing:.1em;
+
+    background:var(--lightblue);
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:900px){
+
+    .grid{
+
+        grid-template-columns:1fr 1fr;
+
+    }
+
+
+    .moodboard-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+
+@media(max-width:800px){
+
+    .hero{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .art{
+
+        height:300px;
+
+    }
+
+}
+
+
+@media(max-width:600px){
+
+    header{
+
+        height:auto;
+
+        min-height:82px;
+
+        padding:15px 20px;
+
+        gap:10px;
+
+    }
+
+
+    nav{
+
+        gap:2px;
+
+    }
+
+
+    nav button{
+
+        font-size:8px;
+
+        padding:5px;
+
+    }
+
+
+    .logo b{
+
+        font-size:15px;
+
+    }
+
+
+    .logo i{
+
+        font-size:14px;
+
+        margin-left:8px;
+
+    }
+
+
+    main{
+
+        padding:30px 20px 60px;
+
+    }
+
+
+    .copy{
+
+        padding:45px 25px;
+
+    }
+
+
+    h1{
+
+        font-size:54px;
+
+    }
+
+
+    .grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .heading{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:12px;
+
+    }
+
+
+    .form-card{
+
+        padding:22px;
+
+    }
+
+
+    .actions{
+
+        flex-direction:column;
+
+    }
+
+
+    footer{
+
+        flex-direction:column;
+
+        gap:10px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header>
+
+
+<a
+    class="logo"
+    href="#"
+    onclick="showPage('home');return false;"
+>
+
+    <b>ATELIER</b>
+
+    <i>de ideas</i>
+
+</a>
+
+
+<nav>
+
+<button onclick="showPage('home')">
+    Proyectos
+</button>
+
+<button onclick="showPage('moldes')">
+    Moldes
+</button>
+
+<button onclick="showPage('telas')">
+    Telas
+</button>
+
+<button onclick="showPage('moodboards')">
+    Ideas & Moodboards
+</button>
+
+</nav>
+
+</header>
+
+
+
+<!-- =========================================================
+     PAGINA PRINCIPAL
+========================================================= -->
+
+<section
+    id="home"
+    class="page active"
+>
+
+<main>
+
+
+<section class="hero">
+
+
+<div class="copy">
+
+
+<div class="eyebrow">
+CUADERNO DIGITAL · MODA + COSTURA
+</div>
+
+
+<h1>
+
+Ideas que se<br>
+
+<i>convierten</i> en prendas.
+
+</h1>
+
+
+<p class="intro">
+
+Un espacio personal para guardar proyectos,
+moldes, telas, inspiraciones y moodboards.
+Todo tu universo creativo en un solo lugar.
+
+</p>
+
+
+<div class="buttons">
+
+
+<button
+    class="btn dark"
+    onclick="showPage('nuevoProyecto')"
+>
+
+    ＋ Añadir proyecto
+
+</button>
+
+
+<button
+    class="btn blue"
+    onclick="showPage('telas')"
+>
+
+    Ver telas →
+
+</button>
+
+
+<button
+    class="btn outline"
+    onclick="showPage('moldes')"
+>
+
+    Ver moldes →
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+<div class="art">
+
+<div class="spiral"></div>
+
+<span class="star one">✦</span>
+
+<span class="star two">✧</span>
+
+</div>
+
+
+</section>
+
+
+
+<div class="heading">
+
+
+<div>
+
+<div class="eyebrow">
+TU ARCHIVO
+</div>
+
+<h2>
+Proyectos guardados
+</h2>
+
+</div>
+
+
+<span
+    id="projectCount"
+    class="count"
+>
+
+0 proyectos
+
+</span>
+
+
+</div>
+
+
+
+<div
+    id="projectGrid"
+    class="grid"
+>
+</div>
+
+
+
+<div
+    id="emptyProjects"
+    class="empty"
+>
+
+<h3>
+Tu atelier está esperando ideas.
+</h3>
+
+<p>
+Agregá tu primer proyecto para empezar tu archivo de moda.
+</p>
+
+
+<button
+    class="btn pink"
+    onclick="showPage('nuevoProyecto')"
+>
+
+    Crear primer proyecto
+
+</button>
+
+</div>
+
+
+</main>
+
+</section>
+
+
+
+<!-- =========================================================
+     MOLDES
+========================================================= -->
+
+<section
+    id="moldes"
+    class="page"
+>
+
+<main>
+
+
+<button
+    class="back"
+    onclick="showPage('home')"
+>
+
+    ← Atrás
+
+</button>
+
+
+<div class="eyebrow">
+BIBLIOTECA DE MOLDES
+</div>
+
+
+<h1>
+
+Patrones para<br>
+
+<i>volver a crear.</i>
+
+</h1>
+
+
+<p class="intro">
+
+Guardá moldes, patrones, referencias,
+medidas e instrucciones para volver a utilizarlos.
+
+</p>
+
+
+<div class="buttons">
+
+
+<button
+    class="btn dark"
+    onclick="showPage('nuevoMolde')"
+>
+
+    ＋ Añadir molde
+
+</button>
+
+
+<button
+    class="btn blue"
+    onclick="showPage('telas')"
+>
+
+    Ver telas →
+
+</button>
+
+
+<button
+    class="btn outline"
+    onclick="showPage('home')"
+>
+
+    ← Proyectos
+
+</button>
+
+
+</div>
+
+
+
+<div class="heading">
+
+
+<div>
+
+<div class="eyebrow">
+ARCHIVO
+</div>
+
+<h2>
+Mis moldes
+</h2>
+
+</div>
+
+
+<span
+    id="moldCount"
+    class="count"
+>
+
+0 moldes
+
+</span>
+
+
+</div>
+
+
+
+<div
+    id="moldGrid"
+    class="grid"
+>
+</div>
+
+
+
+<div
+    id="emptyMolds"
+    class="empty"
+>
+
+<h3>
+Todavía no hay moldes.
+</h3>
+
+<p>
+Guardá tu primer patrón y empezá tu biblioteca.
+</p>
+
+
+<button
+    class="btn pink"
+    onclick="showPage('nuevoMolde')"
+>
+
+    Añadir molde
+
+</button>
+
+</div>
+
+
+</main>
+
+</section>
+
+
+
+<!-- =========================================================
+     TELAS
+========================================================= -->
+
+<section
+    id="telas"
+    class="page"
+>
+
+<main>
+
+
+<button
+    class="back"
+    onclick="showPage('home')"
+>
+
+    ← Atrás
+
+</button>
+
+
+<div class="eyebrow">
+BIBLIOTECA TEXTIL
+</div>
+
+
+<h1>
+
+Mis <i>telas.</i>
+
+</h1>
+
+
+<p class="intro">
+
+Guardá fotografías de tus telas,
+texturas, colores y materiales para
+tenerlos siempre a mano.
+
+</p>
+
+
+<div class="sky-box">
+
+<strong>
+✦ Biblioteca textil
+</strong>
+
+<br>
+
+Cada muestra que agregues quedará guardada
+en este navegador para que puedas volver a verla.
+
+</div>
+
+
+<div class="buttons">
+
+
+<button
+    class="btn blue"
+    onclick="showPage('nuevaTela')"
+>
+
+    ＋ Añadir muestra
+
+</button>
+
+
+<button
+    class="btn outline"
+    onclick="showPage('home')"
+>
+
+    ← Proyectos
+
+</button>
+
+</div>
+
+
+
+<div class="heading">
+
+
+<div>
+
+<div class="eyebrow">
+COLECCIÓN
+</div>
+
+<h2>
+Muestras de telas
+</h2>
+
+</div>
+
+
+<span
+    id="fabricCount"
+    class="count"
+>
+
+0 muestras
+
+</span>
+
+
+</div>
+
+
+
+<div
+    id="fabricGrid"
+    class="grid"
+>
+</div>
+
+
+
+<div
+    id="emptyFabrics"
+    class="empty"
+>
+
+<h3>
+Tu biblioteca textil está vacía.
+</h3>
+
+<p>
+Agregá fotografías de tus telas para empezar tu colección.
+</p>
+
+
+<button
+    class="btn blue"
+    onclick="showPage('nuevaTela')"
+>
+
+    ＋ Añadir primera tela
+
+</button>
+
+</div>
+
+
+</main>
+
+</section>
+
+
+
+<!-- =========================================================
+     IDEAS Y MOODBOARDS
+========================================================= -->
+
+<section
+    id="moodboards"
+    class="page"
+>
+
+<main>
+
+
+<button
+    class="back"
+    onclick="showPage('home')"
+>
+
+    ← Atrás
+
+</button>
+
+
+<div class="eyebrow">
+INSPIRACIÓN
+</div>
+
+
+<h1>
+
+Ideas & <i>Moodboards.</i>
+
+</h1>
+
+
+<p class="intro">
+
+Un espacio para guardar referencias,
+combinaciones de colores, prendas,
+texturas y moodboards para futuros proyectos.
+
+</p>
+
+
+<div class="sky-box">
+
+<strong>
+✦ Inspiration board
+</strong>
+
+<br>
+
+Guardá imágenes que te inspiren y construí
+tu propio archivo visual de moda.
+
+</div>
+
+
+<div class="buttons">
+
+
+<button
+    class="btn pink"
+    onclick="showPage('nuevaIdea')"
+>
+
+    ＋ Nueva idea
+
+</button>
+
+
+<button
+    class="btn blue"
+    onclick="showPage('telas')"
+>
+
+    Ver telas →
+
+</button>
+
+</div>
+
+
+
+<div class="heading">
+
+
+<div>
+
+<div class="eyebrow">
+INSPIRACIÓN
+</div>
+
+<h2>
+Mis ideas
+</h2>
+
+</div>
+
+
+<span
+    id="ideaCount"
+    class="count"
+>
+
+0 ideas
+
+</span>
+
+
+</div>
+
+
+
+<div
+    id="ideaGrid"
+    class="moodboard-grid"
+>
+</div>
+
+
+
+<div
+    id="emptyIdeas"
+    class="empty"
+>
+
+<h3>
+Todavía no hay ideas.
+</h3>
+
+<p>
+Creá tu colección de inspiración agregando imágenes y moodboards.
+</p>
+
+
+<button
+    class="btn pink"
+    onclick="showPage('nuevaIdea')"
+>
+
+    ＋ Añadir idea
+
+</button>
+
+</div>
+
+
+</main>
+
+</section>
+
+
+
+<!-- =========================================================
+     NUEVO PROYECTO
+========================================================= -->
+
+<section
+    id="nuevoProyecto"
+    class="page"
+>
+
+<main class="form-page">
+
+
+<button
+    class="back"
+    onclick="showPage('home')"
+>
+
+    ← Atrás
+
+</button>
+
+
+<div class="eyebrow">
+NUEVO PROYECTO
+</div>
+
+
+<h1>
+
+Guardá una nueva idea.
+
+</h1>
+
+
+<p class="intro">
+
+Poné nombre a tu proyecto,
+contá de qué se trata y agregá
+todas las imágenes que quieras conservar.
+
+</p>
+
+
+<form
+    id="projectForm"
+    class="form-card"
+>
+
+
+<div class="field">
+
+<label>
+Nombre del proyecto
+</label>
+
+
+<input
+    id="projectName"
+    required
+    placeholder="Ej. Falda de tul rosa"
+>
+
+</div>
+
+
+
+<div class="field">
+
+<label>
+Descripción
+</label>
+
+
+<textarea
+    id="projectDescription"
+    rows="6"
+    placeholder="Ideas, materiales, medidas, inspiración..."
+></textarea>
+
+</div>
+
+
+
+<div class="field">
+
+
+<div class="labelrow">
+
+<label>
+Imágenes
+</label>
+
+
+<span id="projectImageCount">
+0 imágenes
+</span>
+
+</div>
+
+
+
+<div
+    id="projectPreview"
+    class="preview"
+>
+
+Las imágenes aparecerán acá.
+
+</div>
+
+
+
+<label
+    class="upload"
+    for="projectImages"
+>
+
+    ＋ Añadir imagen
+
+</label>
+
+
+<input
+    id="projectImages"
+    type="file"
+    accept="image/*"
+    multiple
+    hidden
+>
+
+
+<p class="hint">
+
+Podés seleccionar una o varias imágenes.
+
+</p>
+
+
+</div>
+
+
+
+<div class="actions">
+
+
+<button
+    type="button"
+    class="btn outline"
+    onclick="showPage('home')"
+>
+
+    Atrás
+
+</button>
+
+
+<button class="btn dark">
+
+    Guardar proyecto ✦
+
+</button>
+
+
+</div>
+
+
+</form>
+
+</main>
+
+</section>
+
+
+
+<!-- =========================================================
+     NUEVO MOLDE
+========================================================= -->
+
+<section
+    id="nuevoMolde"
+    class="page"
+>
+
+<main class="form-page">
+
+
+<button
+    class="back"
+    onclick="showPage('moldes')"
+>
+
+    ← Atrás
+
+</button>
+
+
+<div class="eyebrow">
+NUEVO MOLDE
+</div>
+
+
+<h1>
+
+Guardá un molde para volver a crear.
+
+</h1>
+
+
+<p class="intro">
+
+Registrá el nombre, las medidas,
+las instrucciones y las imágenes necesarias.
+
+</p>
+
+
+<form
+    id="moldForm"
+    class="form-card"
+>
+
+
+<div class="field">
+
+<label>
+Nombre del molde
+</label>
+
+
+<input
+    id="moldName"
+    required
+    placeholder="Ej. Molde vestido princesa"
+>
+
+</div>
+
+
+
+<div class="field">
+
+<label>
+Descripción
+</label>
+
+
+<textarea
+    id="moldDescription"
+    rows="6"
+    placeholder="Medidas, talles, instrucciones, modificaciones..."
+></textarea>
+
+</div>
+
+
+
+<div class="field">
+
+
+<div class="labelrow">
+
+<label>
+Imágenes
+</label>
+
+
+<span id="moldImageCount">
+0 imágenes
+</span>
+
+</div>
+
+
+
+<div
+    id="moldPreview"
+    class="preview"
+>
+
+Las imágenes aparecerán acá.
+
+</div>
+
+
+
+<label
+    class="upload"
+    for="moldImages"
+>
+
+    ＋ Añadir imagen
+
+</label>
+
+
+<input
+    id="moldImages"
+    type="file"
+    accept="image/*"
+    multiple
+    hidden
+>
+
+
+<p class="hint">
+
+Podés seleccionar una o varias imágenes.
+
+</p>
+
+
+</div>
+
+
+
+<div class="actions">
+
+
+<button
+    type="button"
+    class="btn outline"
+    onclick="showPage('moldes')"
+>
+
+    Atrás
+
+</button>
+
+
+<button class="btn dark">
+
+    Guardar molde ✦
+
+</button>
+
+
+</div>
+
+
+</form>
+
+</main>
+
+</section>
+
+
+
+<!-- =========================================================
+     NUEVA TELA
+========================================================= -->
+
+<section
+    id="nuevaTela"
+    class="page"
+>
+
+<main class="form-page">
+
+
+<button
+    class="back"
+    onclick="showPage('telas')"
+>
+
+    ← Atrás
+
+</button>
+
+
+<div class="eyebrow">
+NUEVA MUESTRA
+</div>
+
+
+<h1>
+
+Guardá una <i>tela.</i>
+
+</h1>
+
+
+<p class="intro">
+
+Agregá una fotografía de la tela
+y guardá información sobre ella.
+
+</p>
+
+
+<form
+    id="fabricForm"
+    class="form-card"
+>
+
+
+<div class="field">
+
+<label>
+Nombre de la tela
+</label>
+
+
+<input
+    id="fabricName"
+    required
+    placeholder="Ej. Satén rosa"
+>
+
+</div>
+
+
+
+<div class="field">
+
+<label>
+Tipo / material
+</label>
+
+
+<input
+    id="fabricType"
+    placeholder="Ej. Satén, algodón, tul..."
+>
+
+</div>
+
+
+
+<div class="field">
+
+<label>
+Color
+</label>
+
+
+<input
+    id="fabricColor"
+    placeholder="Ej. Rosa pastel"
+>
+
+</div>
+
+
+
+<div class="field">
+
+<label>
+Descripción
+</label>
+
+
+<textarea
+    id="fabricDescription"
+    rows="5"
+    placeholder="Textura, caída, para qué proyecto serviría..."
+></textarea>
+
+</div>
+
+
+
+<div class="field">
+
+<label>
+Fotografía de la muestra
+</label>
+
+
+<div
+    id="fabricPreview"
+    class="preview"
+>
+
+La imagen aparecerá acá.
+
+</div>
+
+
+<label
+    class="upload"
+    for="fabricImage"
+>
+
+    ＋ Añadir imagen
+
+</label>
+
+
+<input
+    id="fabricImage"
+    type="file"
+    accept="image/*"
+    hidden
+>
+
+</div>
+
+
+
+<div class="actions">
+
+
+<button
+    type="button"
+    class="btn outline"
+    onclick="showPage('telas')"
+>
+
+    Atrás
+
+</button>
+
+
+<button class="btn blue">
+
+    Guardar muestra ✦
+
+</button>
+
+
+</div>
+
+
+</form>
+
+</main>
+
+</section>
+
+
+
+<!-- =========================================================
+     NUEVA IDEA
+========================================================= -->
+
+<section
+    id="nuevaIdea"
+    class="page"
+>
+
+<main class="form-page">
+
+
+<button
+    class="back"
+    onclick="showPage('moodboards')"
+>
+
+    ← Atrás
+
+</button>
+
+
+<div class="eyebrow">
+NUEVA INSPIRACIÓN
+</div>
+
+
+<h1>
+
+Creá un <i>moodboard.</i>
+
+</h1>
+
+
+<p class="intro">
+
+Guardá una idea, una combinación de colores,
+una inspiración o un moodboard completo.
+
+</p>
+
+
+<form
+    id="ideaForm"
+    class="form-card"
+>
+
+
+<div class="field">
+
+<label>
+Nombre de la idea
+</label>
+
+
+<input
+    id="ideaName"
+    required
+    placeholder="Ej. Coquette de verano"
+>
+
+</div>
+
+
+
+<div class="field">
+
+<label>
+Descripción
+</label>
+
+
+<textarea
+    id="ideaDescription"
+    rows="5"
+    placeholder="¿Qué te inspira de esta idea?"
+></textarea>
+
+</div>
+
+
+
+<div class="field">
+
+<label>
+Imagen / Moodboard
+</label>
+
+
+<div
+    id="ideaPreview"
+    class="preview"
+>
+
+La imagen aparecerá acá.
+
+</div>
+
+
+<label
+    class="upload"
+    for="ideaImage"
+>
+
+    ＋ Añadir imagen
+
+</label>
+
+
+<input
+    id="ideaImage"
+    type="file"
+    accept="image/*"
+    hidden
+>
+
+</div>
+
+
+
+<div class="actions">
+
+
+<button
+    type="button"
+    class="btn outline"
+    onclick="showPage('moodboards')"
+>
+
+    Atrás
+
+</button>
+
+
+<button class="btn pink">
+
+    Guardar idea ✦
+
+</button>
+
+
+</div>
+
+
+</form>
+
+</main>
+
+</section>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+<span>
+ATELIER DE IDEAS
+</span>
+
+
+<span>
+MODA · COSTURA · INSPIRACIÓN
+</span>
+
+
+<span>
+HECHO PARA CREAR · 2026
+</span>
+
+</footer>
+
+
+
+<script>
+
+
+/* =========================================================
+   BASE DE DATOS LOCAL
+========================================================= */
+
+const PROJECTS_KEY = "atelierProjects";
+
+const MOLDS_KEY = "atelierMolds";
+
+const FABRICS_KEY = "atelierFabrics";
+
+const IDEAS_KEY = "atelierIdeas";
+
+
+let projects =
+    JSON.parse(
+        localStorage.getItem(PROJECTS_KEY)
+    ) || [];
+
+
+let molds =
+    JSON.parse(
+        localStorage.getItem(MOLDS_KEY)
+    ) || [];
+
+
+let fabrics =
+    JSON.parse(
+        localStorage.getItem(FABRICS_KEY)
+    ) || [];
+
+
+let ideas =
+    JSON.parse(
+        localStorage.getItem(IDEAS_KEY)
+    ) || [];
+
+
+let projectImages = [];
+
+let moldImages = [];
+
+let fabricImage = "";
+
+let ideaImage = "";
+
+
+
+/* =========================================================
+   NAVEGACION
+========================================================= */
+
+function showPage(id){
+
+    document
+        .querySelectorAll(".page")
+        .forEach(page => {
+
+            page.classList.remove("active");
+
+        });
+
+
+    document
+        .getElementById(id)
+        .classList.add("active");
+
+
+    if(id === "home")
+        renderProjects();
+
+
+    if(id === "moldes")
+        renderMolds();
+
+
+    if(id === "telas")
+        renderFabrics();
+
+
+    if(id === "moodboards")
+        renderIdeas();
+
+
+    window.scrollTo(0,0);
+
+}
+
+
+
+/* =========================================================
+   LEER IMAGEN
+========================================================= */
+
+function readImage(file){
+
+    return new Promise((resolve,reject)=>{
+
+        const reader =
+            new FileReader();
+
+
+        reader.onload =
+            () => resolve(reader.result);
+
+
+        reader.onerror =
+            reject;
+
+
+        reader.readAsDataURL(file);
+
+    });
+
+}
+
+
+
+/* =========================================================
+   IMAGENES DE PROYECTOS
+========================================================= */
+
+document
+    .getElementById("projectImages")
+    .addEventListener(
+        "change",
+        async function(){
+
+            projectImages = [];
+
+
+            const preview =
+                document.getElementById(
+                    "projectPreview"
+                );
+
+
+            preview.innerHTML = "";
+
+
+            for(
+                const file
+                of [...this.files]
+            ){
+
+                if(
+                    !file.type.startsWith("image/")
+                )
+                    continue;
+
+
+                const image =
+                    await readImage(file);
+
+
+                projectImages.push(image);
+
+
+                const img =
+                    document.createElement("img");
+
+
+                img.src = image;
+
+
+                preview.appendChild(img);
+
+            }
+
+
+            document
+                .getElementById(
+                    "projectImageCount"
+                )
+                .textContent =
+
+                    projectImages.length +
+
+                    " " +
+
+                    (
+                        projectImages.length === 1
+                        ? "imagen"
+                        : "imágenes"
+                    );
+
+        }
+    );
+
+
+
+/* =========================================================
+   IMAGENES DE MOLDES
+========================================================= */
+
+document
+    .getElementById("moldImages")
+    .addEventListener(
+        "change",
+        async function(){
+
+            moldImages = [];
+
+
+            const preview =
+                document.getElementById(
+                    "moldPreview"
+                );
+
+
+            preview.innerHTML = "";
+
+
+            for(
+                const file
+                of [...this.files]
+            ){
+
+                if(
+                    !file.type.startsWith("image/")
+                )
+                    continue;
+
+
+                const image =
+                    await readImage(file);
+
+
+                moldImages.push(image);
+
+
+                const img =
+                    document.createElement("img");
+
+
+                img.src = image;
+
+
+                preview.appendChild(img);
+
+            }
+
+
+            document
+                .getElementById(
+                    "moldImageCount"
+                )
+                .textContent =
+
+                    moldImages.length +
+
+                    " " +
+
+                    (
+                        moldImages.length === 1
+                        ? "imagen"
+                        : "imágenes"
+                    );
+
+        }
+    );
+
+
+
+/* =========================================================
+   IMAGEN DE TELA
+========================================================= */
+
+document
+    .getElementById("fabricImage")
+    .addEventListener(
+        "change",
+        async function(){
+
+            const file =
+                this.files[0];
+
+
+            if(!file)
+                return;
+
+
+            fabricImage =
+                await readImage(file);
+
+
+            document
+                .getElementById(
+                    "fabricPreview"
+                )
+                .innerHTML =
+
+                    `<img src="${fabricImage}">`;
+
+        }
+    );
+
+
+
+/* =========================================================
+   IMAGEN DE IDEA
+========================================================= */
+
+document
+    .getElementById("ideaImage")
+    .addEventListener(
+        "change",
+        async function(){
+
+            const file =
+                this.files[0];
+
+
+            if(!file)
+                return;
+
+
+            ideaImage =
+                await readImage(file);
+
+
+            document
+                .getElementById(
+                    "ideaPreview"
+                )
+                .innerHTML =
+
+                    `<img src="${ideaImage}">`;
+
+        }
+    );
+
+
+
+/* =========================================================
+   GUARDAR PROYECTO
+========================================================= */
+
+document
+    .getElementById("projectForm")
+    .addEventListener(
+        "submit",
+        function(e){
+
+            e.preventDefault();
+
+
+            const project = {
+
+                name:
+                    document
+                    .getElementById(
+                        "projectName"
+                    )
+                    .value,
+
+                description:
+                    document
+                    .getElementById(
+                        "projectDescription"
+                    )
+                    .value,
+
+                images:
+                    projectImages
+
+            };
+
+
+            projects.unshift(project);
+
+
+            localStorage.setItem(
+                PROJECTS_KEY,
+                JSON.stringify(projects)
+            );
+
+
+            this.reset();
+
+
+            projectImages = [];
+
+
+            document
+                .getElementById(
+                    "projectPreview"
+                )
+                .innerHTML =
+                    "Las imágenes aparecerán acá.";
+
+
+            document
+                .getElementById(
+                    "projectImageCount"
+                )
+                .textContent =
+                    "0 imágenes";
+
+
+            showPage("home");
+
+        }
+    );
+
+
+
+/* =========================================================
+   GUARDAR MOLDE
+========================================================= */
+
+document
+    .getElementById("moldForm")
+    .addEventListener(
+        "submit",
+        function(e){
+
+            e.preventDefault();
+
+
+            const mold = {
+
+                name:
+                    document
+                    .getElementById(
+                        "moldName"
+                    )
+                    .value,
+
+                description:
+                    document
+                    .getElementById(
+                        "moldDescription"
+                    )
+                    .value,
+
+                images:
+                    moldImages
+
+            };
+
+
+            molds.unshift(mold);
+
+
+            localStorage.setItem(
+                MOLDS_KEY,
+                JSON.stringify(molds)
+            );
+
+
+            this.reset();
+
+
+            moldImages = [];
+
+
+            document
+                .getElementById(
+                    "moldPreview"
+                )
+                .innerHTML =
+                    "Las imágenes aparecerán acá.";
+
+
+            document
+                .getElementById(
+                    "moldImageCount"
+                )
+                .textContent =
+                    "0 imágenes";
+
+
+            showPage("moldes");
+
+        }
+    );
+
+
+
+/* =========================================================
+   GUARDAR TELA
+========================================================= */
+
+document
+    .getElementById("fabricForm")
+    .addEventListener(
+        "submit",
+        function(e){
+
+            e.preventDefault();
+
+
+            const fabric = {
+
+                name:
+                    document
+                    .getElementById(
+                        "fabricName"
+                    )
+                    .value,
+
+                type:
+                    document
+                    .getElementById(
+                        "fabricType"
+                    )
+                    .value,
+
+                color:
+                    document
+                    .getElementById(
+                        "fabricColor"
+                    )
+                    .value,
+
+                description:
+                    document
+                    .getElementById(
+                        "fabricDescription"
+                    )
+                    .value,
+
+                image:
+                    fabricImage
+
+            };
+
+
+            fabrics.unshift(fabric);
+
+
+            localStorage.setItem(
+                FABRICS_KEY,
+                JSON.stringify(fabrics)
+            );
+
+
+            this.reset();
+
+
+            fabricImage = "";
+
+
+            document
+                .getElementById(
+                    "fabricPreview"
+                )
+                .innerHTML =
+                    "La imagen aparecerá acá.";
+
+
+            showPage("telas");
+
+        }
+    );
+
+
+
+/* =========================================================
+   GUARDAR IDEA
+========================================================= */
+
+document
+    .getElementById("ideaForm")
+    .addEventListener(
+        "submit",
+        function(e){
+
+            e.preventDefault();
+
+
+            const idea = {
+
+                name:
+                    document
+                    .getElementById(
+                        "ideaName"
+                    )
+                    .value,
+
+                description:
+                    document
+                    .getElementById(
+                        "ideaDescription"
+                    )
+                    .value,
+
+                image:
+                    ideaImage
+
+            };
+
+
+            ideas.unshift(idea);
+
+
+            localStorage.setItem(
+                IDEAS_KEY,
+                JSON.stringify(ideas)
+            );
+
+
+            this.reset();
+
+
+            ideaImage = "";
+
+
+            document
+                .getElementById(
+                    "ideaPreview"
+                )
+                .innerHTML =
+                    "La imagen aparecerá acá.";
+
+
+            showPage("moodboards");
+
+        }
+    );
+
+
+
+/* =========================================================
+   MOSTRAR PROYECTOS
+========================================================= */
+
+function renderProjects(){
+
+    const grid =
+        document.getElementById(
+            "projectGrid"
+        );
+
+
+    const empty =
+        document.getElementById(
+            "emptyProjects"
+        );
+
+
+    const count =
+        document.getElementById(
+            "projectCount"
+        );
+
+
+    grid.innerHTML = "";
+
+
+    count.textContent =
+
+        projects.length +
+
+        " " +
+
+        (
+            projects.length === 1
+            ? "proyecto"
+            : "proyectos"
+        );
+
+
+    empty.style.display =
+
+        projects.length > 0
+        ? "none"
+        : "block";
+
+
+    projects.forEach(project => {
+
+
+        const card =
+            document.createElement(
+                "article"
+            );
+
+
+        card.className = "card";
+
+
+        let imageHTML;
+
+
+        if(
+            project.images &&
+            project.images.length > 0
+        ){
+
+            imageHTML =
+
+                `<div class="image">
+
+                    <img
+                        src="${project.images[0]}"
+                        alt="Proyecto"
+                    >
+
+                </div>`;
+
+        }
+
+        else{
+
+            imageHTML =
+
+                `<div class="image">
+
+                    <div class="placeholder">
+                        sin imagen
+                    </div>
+
+                </div>`;
+
+        }
+
+
+        let thumbs = "";
+
+
+        if(project.images){
+
+            thumbs =
+
+                project.images
+                .slice(1,4)
+                .map(
+                    image =>
+                    `<img src="${image}">`
+                )
+                .join("");
+
+        }
+
+
+        card.innerHTML =
+
+            imageHTML +
+
+            `<div class="body">
+
+                <span class="tag">
+                    PROYECTO
+                </span>
+
+                <h3>
+                    ${escapeHTML(project.name)}
+                </h3>
+
+                <p>
+                    ${escapeHTML(project.description)}
+                </p>
+
+                ${
+                    thumbs
+                    ?
+                    `<div class="thumbs">
+                        ${thumbs}
+                    </div>`
+                    :
+                    ""
+                }
+
+            </div>`;
+
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+
+/* =========================================================
+   MOSTRAR MOLDES
+========================================================= */
+
+function renderMolds(){
+
+    const grid =
+        document.getElementById(
+            "moldGrid"
+        );
+
+
+    const empty =
+        document.getElementById(
+            "emptyMolds"
+        );
+
+
+    const count =
+        document.getElementById(
+            "moldCount"
+        );
+
+
+    grid.innerHTML = "";
+
+
+    count.textContent =
+
+        molds.length +
+
+        " " +
+
+        (
+            molds.length === 1
+            ? "molde"
+            : "moldes"
+        );
+
+
+    empty.style.display =
+
+        molds.length > 0
+        ? "none"
+        : "block";
+
+
+    molds.forEach(mold => {
+
+
+        const card =
+            document.createElement(
+                "article"
+            );
+
+
+        card.className = "card";
+
+
+        let imageHTML;
+
+
+        if(
+            mold.images &&
+            mold.images.length > 0
+        ){
+
+            imageHTML =
+
+                `<div class="image">
+
+                    <img
+                        src="${mold.images[0]}"
+                        alt="Molde"
+                    >
+
+                </div>`;
+
+        }
+
+        else{
+
+            imageHTML =
+
+                `<div class="image">
+
+                    <div class="placeholder">
+                        molde
+                    </div>
+
+                </div>`;
+
+        }
+
+
+        card.innerHTML =
+
+            imageHTML +
+
+            `<div class="body">
+
+                <span class="tag">
+                    MOLDE
+                </span>
+
+                <h3>
+                    ${escapeHTML(mold.name)}
+                </h3>
+
+                <p>
+                    ${escapeHTML(mold.description)}
+                </p>
+
+            </div>`;
+
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+
+/* =========================================================
+   MOSTRAR TELAS
+========================================================= */
+
+function renderFabrics(){
+
+    const grid =
+        document.getElementById(
+            "fabricGrid"
+        );
+
+
+    const empty =
+        document.getElementById(
+            "emptyFabrics"
+        );
+
+
+    const count =
+        document.getElementById(
+            "fabricCount"
+        );
+
+
+    grid.innerHTML = "";
+
+
+    count.textContent =
+
+        fabrics.length +
+
+        " " +
+
+        (
+            fabrics.length === 1
+            ? "muestra"
+            : "muestras"
+        );
+
+
+    empty.style.display =
+
+        fabrics.length > 0
+        ? "none"
+        : "block";
+
+
+    fabrics.forEach(fabric => {
+
+
+        const card =
+            document.createElement(
+                "article"
+            );
+
+
+        card.className =
+            "card fabric-card";
+
+
+        let imageHTML;
+
+
+        if(fabric.image){
+
+            imageHTML =
+
+                `<div class="image">
+
+                    <img
+                        src="${fabric.image}"
+                        alt="Muestra de tela"
+                    >
+
+                </div>`;
+
+        }
+
+        else{
+
+            imageHTML =
+
+                `<div class="image">
+
+                    <div class="placeholder">
+                        tela
+                    </div>
+
+                </div>`;
+
+        }
+
+
+        card.innerHTML =
+
+            imageHTML +
+
+            `<div class="body">
+
+                <span class="tag">
+                    TELA
+                </span>
+
+                <h3>
+                    ${escapeHTML(fabric.name)}
+                </h3>
+
+                <p>
+                    ${escapeHTML(fabric.description)}
+                </p>
+
+                <div class="fabric-info">
+
+                    <small>
+                        ${escapeHTML(fabric.type)}
+                    </small>
+
+                    <small>
+                        ${escapeHTML(fabric.color)}
+                    </small>
+
+                </div>
+
+            </div>`;
+
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+
+/* =========================================================
+   MOSTRAR IDEAS
+========================================================= */
+
+function renderIdeas(){
+
+    const grid =
+        document.getElementById(
+            "ideaGrid"
+        );
+
+
+    const empty =
+        document.getElementById(
+            "emptyIdeas"
+        );
+
+
+    const count =
+        document.getElementById(
+            "ideaCount"
+        );
+
+
+    grid.innerHTML = "";
+
+
+    count.textContent =
+
+        ideas.length +
+
+        " " +
+
+        (
+            ideas.length === 1
+            ? "idea"
+            : "ideas"
+        );
+
+
+    empty.style.display =
+
+        ideas.length > 0
+        ? "none"
+        : "block";
+
+
+    ideas.forEach(idea => {
+
+
+        const card =
+            document.createElement(
+                "article"
+            );
+
+
+        card.className =
+            "moodboard-card";
+
+
+        let imageHTML;
+
+
+        if(idea.image){
+
+            imageHTML =
+
+                `<img
+                    src="${idea.image}"
+                    alt="Moodboard"
+                >`;
+
+        }
+
+        else{
+
+            imageHTML =
+
+                `<div
+                    class="image"
+                    style="height:330px"
+                >
+
+                    <div class="placeholder">
+                        idea
+                    </div>
+
+                </div>`;
+
+        }
+
+
+        card.innerHTML =
+
+            imageHTML +
+
+            `<h3>
+                ${escapeHTML(idea.name)}
+            </h3>
+
+            <p>
+                ${escapeHTML(idea.description)}
+            </p>`;
+
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+
+/* =========================================================
+   SEGURIDAD PARA LOS TEXTOS
+========================================================= */
+
+function escapeHTML(text){
+
+    return String(text || "")
+
+        .replace(
+            /[&<>"']/g,
+
+            function(character){
+
+                return {
+
+                    "&":"&amp;",
+                    "<":"&lt;",
+                    ">":"&gt;",
+                    '"':"&quot;",
+                    "'":"&#039;"
+
+                }[character];
+
+            }
+
+        );
+
+}
+
+
+
+/* =========================================================
+   INICIO
+========================================================= */
+
+renderProjects();
+
+renderMolds();
+
+renderFabrics();
+
+renderIdeas();
+
+</script>
+
+
+</body>
+
+</html>
