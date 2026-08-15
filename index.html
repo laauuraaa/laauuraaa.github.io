@@ -3816,3 +3816,526 @@ renderIdeas();
 </body>
 
 </html>
+
+<script>
+
+/* =========================================================
+   MOSTRAR PROYECTOS
+========================================================= */
+
+function renderProjects(){
+
+    const grid = document.getElementById("projectGrid");
+    const empty = document.getElementById("emptyProjects");
+    const count = document.getElementById("projectCount");
+
+    grid.innerHTML = "";
+
+    count.textContent =
+        projects.length + " " +
+        (projects.length === 1 ? "proyecto" : "proyectos");
+
+    empty.style.display =
+        projects.length > 0 ? "none" : "block";
+
+
+    projects.forEach((project, index) => {
+
+        const card = document.createElement("article");
+
+        card.className = "card";
+
+        let imageHTML;
+
+        if(project.images && project.images.length > 0){
+
+            imageHTML = `
+                <div class="image">
+                    <img
+                        src="${project.images[0]}"
+                        alt="Proyecto"
+                    >
+                </div>
+            `;
+
+        } else {
+
+            imageHTML = `
+                <div class="image">
+                    <div class="placeholder">
+                        sin imagen
+                    </div>
+                </div>
+            `;
+
+        }
+
+
+        let thumbs = "";
+
+        if(project.images){
+
+            thumbs = project.images
+                .slice(1,4)
+                .map(image =>
+                    `<img src="${image}" alt="Imagen del proyecto">`
+                )
+                .join("");
+
+        }
+
+
+        card.innerHTML = `
+
+            ${imageHTML}
+
+            <div class="body">
+
+                <span class="tag">
+                    PROYECTO
+                </span>
+
+                <h3>
+                    ${escapeHTML(project.name)}
+                </h3>
+
+                <p>
+                    ${escapeHTML(project.description)}
+                </p>
+
+                ${
+                    thumbs
+                    ?
+                    `<div class="thumbs">
+                        ${thumbs}
+                    </div>`
+                    :
+                    ""
+                }
+
+                <br>
+
+                <button
+                    class="btn pink"
+                    onclick="deleteProject(${index})"
+                >
+                    🗑 Eliminar
+                </button>
+
+            </div>
+        `;
+
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+/* =========================================================
+   ELIMINAR PROYECTO
+========================================================= */
+
+function deleteProject(index){
+
+    if(
+        confirm("¿Querés eliminar este proyecto?")
+    ){
+
+        projects.splice(index, 1);
+
+        localStorage.setItem(
+            PROJECTS_KEY,
+            JSON.stringify(projects)
+        );
+
+        renderProjects();
+
+    }
+
+}
+
+
+
+/* =========================================================
+   MOSTRAR MOLDES
+========================================================= */
+
+function renderMolds(){
+
+    const grid = document.getElementById("moldGrid");
+    const empty = document.getElementById("emptyMolds");
+    const count = document.getElementById("moldCount");
+
+    grid.innerHTML = "";
+
+    count.textContent =
+        molds.length + " " +
+        (molds.length === 1 ? "molde" : "moldes");
+
+    empty.style.display =
+        molds.length > 0 ? "none" : "block";
+
+
+    molds.forEach((mold, index) => {
+
+        const card = document.createElement("article");
+
+        card.className = "card";
+
+
+        let imageHTML;
+
+        if(mold.images && mold.images.length > 0){
+
+            imageHTML = `
+                <div class="image">
+                    <img
+                        src="${mold.images[0]}"
+                        alt="Molde"
+                    >
+                </div>
+            `;
+
+        } else {
+
+            imageHTML = `
+                <div class="image">
+                    <div class="placeholder">
+                        molde
+                    </div>
+                </div>
+            `;
+
+        }
+
+
+        card.innerHTML = `
+
+            ${imageHTML}
+
+            <div class="body">
+
+                <span class="tag">
+                    MOLDE
+                </span>
+
+                <h3>
+                    ${escapeHTML(mold.name)}
+                </h3>
+
+                <p>
+                    ${escapeHTML(mold.description)}
+                </p>
+
+                <br>
+
+                <button
+                    class="btn pink"
+                    onclick="deleteMold(${index})"
+                >
+                    🗑 Eliminar
+                </button>
+
+            </div>
+        `;
+
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+/* =========================================================
+   ELIMINAR MOLDE
+========================================================= */
+
+function deleteMold(index){
+
+    if(
+        confirm("¿Querés eliminar este molde?")
+    ){
+
+        molds.splice(index, 1);
+
+        localStorage.setItem(
+            MOLDS_KEY,
+            JSON.stringify(molds)
+        );
+
+        renderMolds();
+
+    }
+
+}
+
+
+
+/* =========================================================
+   MOSTRAR TELAS
+========================================================= */
+
+function renderFabrics(){
+
+    const grid = document.getElementById("fabricGrid");
+    const empty = document.getElementById("emptyFabrics");
+    const count = document.getElementById("fabricCount");
+
+    grid.innerHTML = "";
+
+    count.textContent =
+        fabrics.length + " " +
+        (fabrics.length === 1 ? "muestra" : "muestras");
+
+    empty.style.display =
+        fabrics.length > 0 ? "none" : "block";
+
+
+    fabrics.forEach((fabric, index) => {
+
+        const card = document.createElement("article");
+
+        card.className = "card fabric-card";
+
+
+        let imageHTML;
+
+        if(fabric.image){
+
+            imageHTML = `
+                <div class="image">
+                    <img
+                        src="${fabric.image}"
+                        alt="Muestra de tela"
+                    >
+                </div>
+            `;
+
+        } else {
+
+            imageHTML = `
+                <div class="image">
+                    <div class="placeholder">
+                        tela
+                    </div>
+                </div>
+            `;
+
+        }
+
+
+        card.innerHTML = `
+
+            ${imageHTML}
+
+            <div class="body">
+
+                <span class="tag">
+                    TELA
+                </span>
+
+                <h3>
+                    ${escapeHTML(fabric.name)}
+                </h3>
+
+                <p>
+                    ${escapeHTML(fabric.description)}
+                </p>
+
+                <div class="fabric-info">
+
+                    <small>
+                        ${escapeHTML(fabric.type)}
+                    </small>
+
+                    <small>
+                        ${escapeHTML(fabric.color)}
+                    </small>
+
+                </div>
+
+                <br>
+
+                <button
+                    class="btn pink"
+                    onclick="deleteFabric(${index})"
+                >
+                    🗑 Eliminar
+                </button>
+
+            </div>
+        `;
+
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+/* =========================================================
+   ELIMINAR TELA
+========================================================= */
+
+function deleteFabric(index){
+
+    if(
+        confirm("¿Querés eliminar esta muestra de tela?")
+    ){
+
+        fabrics.splice(index, 1);
+
+        localStorage.setItem(
+            FABRICS_KEY,
+            JSON.stringify(fabrics)
+        );
+
+        renderFabrics();
+
+    }
+
+}
+
+
+
+/* =========================================================
+   MOSTRAR IDEAS / MOODBOARDS
+========================================================= */
+
+function renderIdeas(){
+
+    const grid = document.getElementById("ideaGrid");
+    const empty = document.getElementById("emptyIdeas");
+    const count = document.getElementById("ideaCount");
+
+    grid.innerHTML = "";
+
+    count.textContent =
+        ideas.length + " " +
+        (ideas.length === 1 ? "idea" : "ideas");
+
+    empty.style.display =
+        ideas.length > 0 ? "none" : "block";
+
+
+    ideas.forEach((idea, index) => {
+
+        const card = document.createElement("article");
+
+        card.className = "moodboard-card";
+
+
+        let imageHTML;
+
+        if(idea.image){
+
+            imageHTML = `
+                <img
+                    src="${idea.image}"
+                    alt="Moodboard"
+                >
+            `;
+
+        } else {
+
+            imageHTML = `
+                <div
+                    class="image"
+                    style="height:330px"
+                >
+                    <div class="placeholder">
+                        idea
+                    </div>
+                </div>
+            `;
+
+        }
+
+
+        card.innerHTML = `
+
+            ${imageHTML}
+
+            <h3>
+                ${escapeHTML(idea.name)}
+            </h3>
+
+            <p>
+                ${escapeHTML(idea.description)}
+            </p>
+
+            <br>
+
+            <button
+                class="btn pink"
+                onclick="deleteIdea(${index})"
+            >
+                🗑 Eliminar
+            </button>
+
+        `;
+
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+/* =========================================================
+   ELIMINAR IDEA
+========================================================= */
+
+function deleteIdea(index){
+
+    if(
+        confirm("¿Querés eliminar esta idea?")
+    ){
+
+        ideas.splice(index, 1);
+
+        localStorage.setItem(
+            IDEAS_KEY,
+            JSON.stringify(ideas)
+        );
+
+        renderIdeas();
+
+    }
+
+}
+
+
+
+/* =========================================================
+   SEGURIDAD PARA LOS TEXTOS
+========================================================= */
+
+function escapeHTML(text){
+
+    return String(text || "")
+        .replace(
+            /[&<>"']/g,
+            function(character){
+
+                return {
+
+                    "&":"&amp;",
+                    "<":"&lt;",
+                    ">":"&gt;",
+                    '"':"&quot;",
+                    "'":"&#039;"
+
+                }[character];
+
+            }
+        );
+
+}
+
+</script>
